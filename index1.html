@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام الموظفين</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:#0b1020;
+color:#fff;
+}
+
+/* الخلفية */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+background:
+radial-gradient(circle at top right,#00d2ff22,transparent 30%),
+radial-gradient(circle at bottom left,#ff00aa22,transparent 30%),
+#0b1020;
+}
+
+/* الهيدر */
+header{
+width:100%;
+padding:25px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:0;
+left:0;
+z-index:100;
+backdrop-filter:blur(15px);
+background:#ffffff08;
+border-bottom:1px solid #ffffff10;
+}
+
+.logo{
+font-size:30px;
+font-weight:900;
+color:#00d2ff;
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-size:17px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00d2ff;
+}
+
+/* HERO */
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:40px;
+padding:120px 60px 40px;
+flex-wrap:wrap;
+}
+
+/* TEXT */
+.text{
+flex:1;
+min-width:300px;
+}
+
+.text h1{
+font-size:60px;
+font-weight:900;
+}
+
+.text h1 span{
+color:#00d2ff;
+}
+
+.text p{
+margin-top:20px;
+font-size:18px;
+color:#ccc;
+line-height:2;
+max-width:600px;
+}
+
+/* STATS */
+.stats{
+flex:1;
+min-width:300px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.box{
+background:#11182f;
+padding:25px;
+border-radius:20px;
+text-align:center;
+border:1px solid #ffffff10;
+transition:.3s;
+}
+
+.box:hover{
+background:#00d2ff22;
+transform:translateY(-5px);
+}
+
+.box h2{
+color:#00d2ff;
+font-size:35px;
+}
+
+/* CARDS */
+.container{
+width:100%;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:140px 60px 60px;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#11182f;
+padding:20px;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+width:250px;
+text-align:center;
+}
+
+.card:hover{
+background:#00d2ff33;
+transform:scale(1.05);
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000000aa;
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.box{
+background:#11182f;
+padding:25px;
+border-radius:15px;
+width:300px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#00d2ff;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+left:30px;
+top:50%;
+transform:translateY(-50%);
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.side-icon{
+width:65px;
+height:65px;
+background:#ffffff08;
+border:1px solid #ffffff15;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+backdrop-filter:blur(15px);
+}
+
+.side-icon:hover{
+background:#00d2ff;
+transform:scale(1.1);
+}
+
+/* =========================
+   RESPONSIVE (MOBILE ONLY)
+   ========================= */
+
+@media(max-width:992px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:120px 20px 40px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.container{
+padding:120px 20px 40px;
+}
+
+.text h1{
+font-size:45px;
+}
+
+.sidebar{
+display:none;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+padding:15px 20px;
+flex-direction:column;
+gap:10px;
+}
+
+nav{
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.text h1{
+font-size:32px;
+}
+
+.text p{
+font-size:15px;
+}
+
+.card{
+width:100%;
+max-width:100%;
+}
+
+.box{
+padding:18px;
+}
+
+}
+
+@media(max-width:400px){
+
+.text h1{
+font-size:28px;
+}
+
+button,input{
+font-size:14px;
+}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+Made SYSTEM
+</div>
+
+<nav>
+<a href="index1.html">الرئيسية</a>
+<a href="Employee.html">الموظفين</a>
+<a href="Project.html">المشاريع</a>
+
+</nav>
+
+</header>
+<div class="hero">
+<div class="text">
+<h1>نظام <span>الموظفين</span></h1>
+<p>
+لوحة تحكم احترافية لإدارة الموظفين والتخصصات والمشاريع داخل الشركة.
+يمكنك متابعة الإنجاز، عرض الأقسام، إدارة فرق العمل، إضافة موظفين،
+وتحكم كامل في النظام بشكل عصري واحترافي.
+</p>
+</div>
+
+<!-- شمال -->
+<div class="stats">
+<div class="box"><h2>120+</h2><p>مشاريع</p></div>
+<div class="box"><h2>32</h2><p>موظف</p></div>
+<div class="box"><h2>9</h2><p>تخصصات</p></div>
+<div class="box"><h2>98%</h2><p>إنجاز</p></div>
+</div>
+
+</div></div>
+
+<div class="specializations">
+
+<h3>
+التخصصات
+</h3>
+   
+<div class="container">
+<div class="card" onclick="openLogin('web')">💻 مواقع</div>
+
+<div class="card" onclick="openLogin('stores')">🛒 متاجر إلكترونية</div>
+
+<div class="card" onclick="openLogin('cyber')">🛡️ الأمن السيبراني</div>
+
+<div class="card" onclick="openLogin('apps')">📱 تطبيقات</div>
+
+<div class="card" onclick="openLogin('social')">📢 إدارة الحسابات السوشيال ميديا</div>
+
+<div class="card" onclick="openLogin('production')">🎬 الإنتاج البصري</div>
+
+<div class="card" onclick="openLogin('identity')">🎨 الهوية البصرية</div>
+
+<div class="card" onclick="openLogin('graphic')">🖌️ جرافيك</div>
+
+<div class="card" onclick="openLogin('photography')">📸 تصوير</div>
+
+</div>
+ </div>
+<!-- LOGIN POPUP -->
+<div class="popup" id="popup">
+
+<div class="box">
+
+<h3>تسجيل الدخول</h3>
+
+<input id="user" placeholder="اسم المستخدم">
+<input id="pass" type="password" placeholder="كلمة المرور">
+
+<button onclick="login()">دخول</button>
+
+</div>
+
+</div>
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="side-icon" onclick="location.href='index.html'">🏠</div>
+
+<div class="side-icon" onclick="location.href='employees.html'">👨‍💻</div>
+
+<div class="side-icon" onclick="location.href='projects.html'">📊</div>
+
+<div class="side-icon" onclick="location.href='settings.html'">⚙️</div>
+
+</div>
+
+<script>
+
+let currentType="";
+
+// بيانات لكل تخصص
+
+const data = {
+
+web:[
+{user:"ahmed",pass:"ahmed", page:"web.html"},
+{user:"ali",pass:"222", page:"web.html"},
+{user:"mohamed",pass:"333", page:"web.html"}
+],
+
+stores:[
+{user:"store1",pass:"111", page:"stores.html"},
+{user:"store2",pass:"222", page:"stores.html"},
+{user:"store3",pass:"333", page:"stores.html"}
+],
+
+cyber:[
+{user:"cyber1",pass:"111", pag:"cyber.html"},
+{user:"cyber2",pass:"222", page:"cyber.html"},
+{user:"cyber3",pass:"333", page:"cyber.html"}
+],
+
+apps:[
+{user:"app1",pass:"111", page:"apps.html"},
+{user:"app2",pass:"222", page:"apps.html"},
+{user:"app3",pass:"333", page:"apps.html"}
+],
+
+social:[
+{user:"sara",pass:"444", page:"social.html"},
+{user:"nada",pass:"555", page:"social.html"},
+{user:"yara",pass:"666", page:"social.html"}
+],
+
+production:[
+{user:"prod1",pass:"111", page:"production.html"},
+{user:"prod2",pass:"222", page:"production.html"},
+{user:"prod3",pass:"333", page:"production.html"}
+],
+
+identity:[
+{user:"id1",pass:"111", page:"identity.html"},
+{user:"id2",pass:"222", page:"identity.html"},
+{user:"id3",pass:"333", page:"identity.html"}
+],
+
+graphic:[
+{user:"g1",pass:"111", page:"graphic.html"},
+{user:"g2",pass:"222", page:"graphic.html"},
+{user:"g3",pass:"333", page:"graphic.html"}
+],
+
+photography:[
+{user:"p1",pass:"111", page:"photography.html"},
+{user:"p2",pass:"222", page:"photography.html"},
+{user:"p3",pass:"333", page:"photography.html"}
+]
+
+}
+
+function openLogin(type){
+currentType = type;
+document.getElementById("popup").style.display = "flex";
+}
+
+function login(){
+
+let u = document.getElementById("user").value;
+let p = document.getElementById("pass").value;
+
+let users = data[currentType];
+
+// لو مفيش بيانات في القسم
+if(!users){
+alert("القسم مش موجود");
+return;
+}
+
+let found = users.find(e => e.user === u && e.pass === p);
+
+if(found){
+window.location.href = found.page;
+}else{
+alert("بيانات غلط ❌");
+}
+
+}
+// قفل popup لما تضغط برا
+document.getElementById("popup").onclick=function(e){
+if(e.target.id==="popup"){
+this.style.display="none";
+}
+}
+
+</script>
+
+</body>
+</html>

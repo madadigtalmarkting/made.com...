@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> الأمن السيبراني</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:#0b1020;
+color:#fff;
+padding-top:90px;
+}
+
+/* HEADER */
+header{
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:0;
+left:0;
+z-index:100;
+backdrop-filter:blur(15px);
+background:#ffffff08;
+border-bottom:1px solid #ffffff10;
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+color:#00d2ff;
+}
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-size:17px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00d2ff;
+}
+/* LIST */
+.container{
+padding:20px;
+max-width:900px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.card{
+background:#11182f;
+padding:15px;
+border-radius:10px;
+border:1px solid #ffffff10;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.2s;
+}
+
+.card:hover{
+transform:scale(1.01);
+}
+
+.card h3{
+color:#00d2ff;
+}
+
+.card p{
+color:#aaa;
+font-size:13px;
+margin-top:5px;
+}
+
+/* BUTTONS */
+.actions button{
+margin-left:5px;
+padding:5px 10px;
+font-size:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.actions button:first-child{
+background:#00d2ff;
+}
+
+.actions button:last-child{
+background:#ff4d4d;
+color:#fff;
+}
+
+/* ADD */
+.add-box{
+text-align:center;
+margin:20px;
+}
+
+.add-box button{
+padding:10px 20px;
+background:#00d2ff;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000000aa;
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-box{
+background:#11182f;
+padding:20px;
+border-radius:15px;
+width:300px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+.popup-box button{
+width:100%;
+padding:10px;
+background:#00d2ff;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+@media (max-width: 992px){
+
+header{
+padding:15px 25px;
+}
+
+.container{
+padding:15px;
+}
+
+.card{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+}
+
+@media (max-width: 768px){
+
+nav{
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+}
+
+.card{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.actions button{
+flex:1;
+}
+
+}
+
+@media (max-width: 480px){
+
+.logo{
+font-size:22px;
+}
+
+header{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
+.add-box button{
+width:100%;
+}
+
+.card{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.card h3{
+font-size:16px;
+}
+
+.card p{
+font-size:12px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">cyber System</div>
+<nav>
+<a href="index1.html">الرئيسية</a>
+<a href="Employee.html">الموظفين</a>
+<a href="Project.html">المشاريع</a>
+</header>
+
+<div class="add-box">
+<button onclick="auth('add')">+ إضافة مواظف</button>
+</div>
+
+<div class="container" id="list"></div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+
+<h3>تأكيد المدير</h3>
+
+<input id="user" placeholder="اسم المدير">
+<input id="pass" type="password" placeholder="الباسورد">
+
+<button onclick="confirmAction()">تأكيد</button>
+
+</div>
+</div>
+
+<script>
+
+let data = [
+{name:"أحمد", specialty:"الأمن السيبراني", bonus:"100$", works:"12 عمل"},
+{name:"سارة", specialty:" الأمن السيبراني", bonus:"80$", works:"8 أعمال"},
+{name:"محمد", specialty:"الأمن السيبراني", bonus:"120$", works:"15 عمل"},
+{name:"علي", specialty:"الأمن السيبراني", bonus:"150$", works:"10 أعمال"}
+];
+
+let mode="";
+let index=null;
+
+/* عرض */
+function render(){
+let list=document.getElementById("list");
+list.innerHTML="";
+
+data.forEach((e,i)=>{
+
+list.innerHTML+=`
+<div class="card">
+<div>
+<h3>${e.name}</h3>
+<p>التخصص: ${e.specialty}</p>
+<p>البونص: ${e.bonus}</p>
+<p>الأعمال: ${e.works}</p>
+</div>
+
+<div class="actions">
+<button onclick="auth('edit',${i})">تعديل</button>
+<button onclick="auth('del',${i})">حذف</button>
+</div>
+
+</div>
+`;
+
+});
+}
+
+/* فتح */
+function auth(type,i=null){
+mode=type;
+index=i;
+document.getElementById("popup").style.display="flex";
+}
+
+/* تنفيذ */
+function confirmAction(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="ziad" && p==="ziad2325"){
+
+if(mode==="add"){
+let name=prompt("الاسم");
+let specialty=prompt("التخصص");
+let bonus=prompt("البونص");
+let works=prompt("عدد الأعمال");
+
+if(name && specialty && bonus && works){
+data.push({name,specialty,bonus,works});
+}
+}
+
+else if(mode==="edit"){
+let name=prompt("الاسم",data[index].name);
+let specialty=prompt("التخصص",data[index].specialty);
+let bonus=prompt("البونص",data[index].bonus);
+let works=prompt("الأعمال",data[index].works);
+
+data[index]={name,specialty,bonus,works};
+}
+
+else if(mode==="del"){
+data.splice(index,1);
+}
+
+document.getElementById("popup").style.display="none";
+render();
+
+}else{
+alert("❌ بيانات المدير غلط");
+}
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
